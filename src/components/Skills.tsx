@@ -1,50 +1,74 @@
+
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Code2, Database, Brain, Atom, Server, FileCode, Globe, Paintbrush, Users, MessageSquare, Handshake, RefreshCw, Send } from "lucide-react";
+import {
+  Code2,
+  Database,
+  Brain,
+  Atom,
+  Server,
+  FileCode,
+  Globe,
+  Paintbrush,
+  Users,
+  MessageSquare,
+  Handshake,
+  RefreshCw,
+  Send,
+  Search,
+  FileText,
+  Table,
+  Briefcase,
+  Lightbulb,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import type { PortfolioProfile } from "@/types/profile";
 
-const Skills = () => {
+interface SkillsProps {
+  profile: PortfolioProfile;
+}
+
+const skillIcons: Record<string, LucideIcon> = {
+  Laravel: Server,
+  "Express.js": Server,
+  Python: Code2,
+  SQL: Database,
+  MySQL: Database,
+  "SQL / MySQL": Database,
+  "REST API Design": Globe,
+  Postman: Send,
+  TensorFlow: Brain,
+  "scikit-learn": Brain,
+  CNN: Brain,
+  "CNN / Deep Learning": Brain,
+  "Deep Learning": Brain,
+  "Data Analysis": Database,
+  React: Atom,
+  JavaScript: FileCode,
+  "Tailwind CSS": Paintbrush,
+  Figma: Paintbrush,
+  Research: Search,
+  "Information Gathering": Search,
+  "Microsoft Excel": Table,
+  "Google Sheets": Table,
+  "Data Management": Database,
+  Documentation: FileText,
+  "Microsoft Office": FileText,
+  "Google Workspace": FileText,
+  "AI-Assisted Productivity": Lightbulb,
+  "Problem Solving": RefreshCw,
+  Communication: MessageSquare,
+  Teamwork: Users,
+  Adaptability: Handshake,
+  "Attention to Detail": Search,
+  "Project Coordination": Briefcase,
+};
+
+const Skills = ({ profile }: SkillsProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  const categories: { label: string; skills: { name: string; icon: LucideIcon }[] }[] = [
-    {
-      label: "Backend & Systems",
-      skills: [
-        { name: "Laravel", icon: Server },
-        { name: "Express.js", icon: Server },
-        { name: "Python", icon: Code2 },
-        { name: "SQL / MySQL", icon: Database },
-        { name: "REST API Design", icon: Globe },
-        { name: "Postman", icon: Send}
-      ],
-    },
-    {
-      label: "Machine Learning",
-      skills: [
-        { name: "TensorFlow", icon: Brain },
-        { name: "scikit-learn", icon: Brain },
-        { name: "CNN / Deep Learning", icon: Brain },
-        { name: "Data Analysis", icon: Database },
-      ],
-    },
-    {
-      label: "Frontend & Tools",
-      skills: [
-        { name: "React", icon: Atom },
-        { name: "JavaScript", icon: FileCode },
-        { name: "Tailwind CSS", icon: Paintbrush },
-        { name: "Figma", icon: Paintbrush },
-      ],
-    },
-  ];
-
-  const soft: { name: string; icon: LucideIcon }[] = [
-    { name: "Problem Solving", icon: RefreshCw },
-    { name: "Communication", icon: MessageSquare },
-    { name: "Teamwork", icon: Users },
-    { name: "Adaptability", icon: Handshake },
-  ];
+  const { skills } = profile;
 
   return (
     <section id="skills" className="py-16 sm:py-20 bg-section-bg/30">
@@ -56,48 +80,74 @@ const Skills = () => {
           transition={{ duration: 0.5 }}
           className="max-w-3xl mx-auto"
         >
-          <p className="text-accent text-xs font-mono tracking-widest uppercase text-center mb-2">Stack</p>
+          <p className="text-accent text-xs font-mono tracking-widest uppercase text-center mb-2">
+            {skills.eyebrow}
+          </p>
+
           <h2 className="text-2xl sm:text-3xl font-bold mb-10 text-center">
-            Skills & <span className="text-gradient">Expertise</span>
+            {skills.title}
           </h2>
 
           <div className="space-y-6 mb-8">
-            {categories.map((cat, ci) => (
-              <div key={cat.label} className="text-center">
-                <p className="text-xs font-semibold text-foreground/60 uppercase tracking-wider mb-3">{cat.label}</p>
+            {skills.categories.map((category, categoryIndex) => (
+              <div key={category.label} className="text-center">
+                <p className="text-xs font-semibold text-foreground/60 uppercase tracking-wider mb-3">
+                  {category.label}
+                </p>
+
                 <div className="flex flex-wrap gap-2 justify-center">
-                  {cat.skills.map((s, i) => (
-                    <motion.span
-                      key={s.name}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                      transition={{ delay: 0.15 + ci * 0.1 + i * 0.03, duration: 0.3 }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-card border border-border/50 rounded-lg text-sm font-medium text-foreground hover:border-primary/40 transition-colors"
-                    >
-                      <s.icon className="w-3.5 h-3.5 text-accent" />
-                      {s.name}
-                    </motion.span>
-                  ))}
+                  {category.skills.map((skill, skillIndex) => {
+                    const Icon = skillIcons[skill] ?? Code2;
+
+                    return (
+                      <motion.span
+                        key={skill}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                        transition={{
+                          delay:
+                            0.15 +
+                            categoryIndex * 0.1 +
+                            skillIndex * 0.03,
+                          duration: 0.3,
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-card border border-border/50 rounded-lg text-sm font-medium text-foreground hover:border-primary/40 transition-colors"
+                      >
+                        <Icon className="w-3.5 h-3.5 text-accent" />
+                        {skill}
+                      </motion.span>
+                    );
+                  })}
                 </div>
               </div>
             ))}
           </div>
 
           <div className="text-center">
-            <p className="text-xs font-semibold text-foreground/60 uppercase tracking-wider mb-3">Soft Skills</p>
+            <p className="text-xs font-semibold text-foreground/60 uppercase tracking-wider mb-3">
+              Soft Skills
+            </p>
+
             <div className="flex flex-wrap gap-2 justify-center">
-              {soft.map((s, i) => (
-                <motion.span
-                  key={s.name}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                  transition={{ delay: 0.5 + i * 0.04, duration: 0.3 }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-muted rounded-lg text-sm font-medium text-muted-foreground"
-                >
-                  <s.icon className="w-3.5 h-3.5" />
-                  {s.name}
-                </motion.span>
-              ))}
+              {skills.softSkills.map((skill, index) => {
+                const Icon = skillIcons[skill] ?? Code2;
+
+                return (
+                  <motion.span
+                    key={skill}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                    transition={{
+                      delay: 0.5 + index * 0.04,
+                      duration: 0.3,
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-muted rounded-lg text-sm font-medium text-muted-foreground"
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    {skill}
+                  </motion.span>
+                );
+              })}
             </div>
           </div>
         </motion.div>

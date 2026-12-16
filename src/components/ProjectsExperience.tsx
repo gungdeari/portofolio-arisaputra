@@ -14,11 +14,17 @@ import senyumBaliImg2 from "@/assets/project-senyum-bali2.png";
 import senyumBaliImg3 from "@/assets/project-senyum-bali3.png";
 import senyumBaliImg4 from "@/assets/project-senyum-bali4.png";
 
-import baliEsape from "@/assets/baliescape1.png";
-import baliEsape2 from "@/assets/baliescape2.png";
-import baliEsape3 from "@/assets/baliescape3.png";
-import baliEsape4 from "@/assets/baliescape4.png";
-import baliEsape5 from "@/assets/baliescape5.png";
+import POLES from "@/assets/POLES1.jpeg";
+import POLES1 from "@/assets/POLES2.jpg";
+import POLES2 from "@/assets/POLES3.jpg";
+import POLES3 from "@/assets/POLES4.jpg";
+import POLES4 from "@/assets/POLES5.jpg";
+import POLES5 from "@/assets/POLES6.jpg";
+import POLES6 from "@/assets/POLES7.jpg";
+import POLES7 from "@/assets/POLES8.jpg";
+import POLES8 from "@/assets/POLES9.jpeg";
+import POLES9 from "@/assets/POLES10.jpeg";
+import POLES10 from "@/assets/POLES12.jpg";
 
 import sipenariImg from "@/assets/project-sipenari.png";
 import sipenariImg2 from "@/assets/project-sipenari2.png";
@@ -54,7 +60,7 @@ const toolIcons: Record<string, LucideIcon> = {
   Python: Code2, TensorFlow: Brain, "TensorFlow.js": Brain,
   "Express.js": Server, Laravel: Server, MySQL: Database,
   GIS: Globe, "scikit-learn": BarChart3, "Data Analysis": BarChart3,
-  CNN: Cpu, JavaScript: FileCode,
+  CNN: Cpu, JavaScript: FileCode, "Database Normalization": Database,
 };
 
 const linkConfig: Record<
@@ -84,29 +90,38 @@ const linkConfig: Record<
     className: "bg-emerald-600 hover:bg-emerald-700 text-white",
     variant: "default",
   },
+  publication: {
+    label: "Publication",
+    icon: ExternalLink,
+    className: "bg-blue-600 hover:bg-blue-700 text-white",
+    variant: "default",
+  },
 };
 
 const mainProjects = [
   {
-    title: "BaliEscape",
+    title: "Poleng Festival 2026 (POLES 2026)",
     year: "2026",
-    images: [baliEsape, baliEsape2, baliEsape3, baliEsape4, baliEsape5],
-    role: "Fullstack Developer",
-    highlights: [
-      "Built a complete travel booking platform from scratch to learn React through hands-on, project-based practice after starting with no prior frontend framework experience",
-      "Designed and built a RESTful API with Laravel following a clean Controller → Service → Repository → Resource architecture, with token-based auth via Sanctum and role-based access control using Spatie Permissions",
-      "Connected a fully decoupled React + TypeScript frontend to the API, handling auth state, protected routing, and async data fetching across 10+ resource endpoints",
-      "Implemented a multi-step booking flow with manual payment verification — proof-of-payment upload, admin confirmation, and automatic PDF invoice generation",
-      "Built a reviews and ratings system with optimistic UI updates, and an admin dashboard for reviewing payments and managing bookings",
-      "Deployed both services independently to production — Laravel API on Railway with a managed MySQL database, React frontend on Vercel — resolving real deployment issues including CORS, environment configuration, and database connectivity",
+    images: [
+      POLES, POLES9, POLES10, POLES1, POLES2, POLES3, POLES4, POLES5, POLES6, POLES7, POLES8
     ],
-    tools: ["React", "Laravel", "MySQL", "Docker"],
-    links: [
-      { type: "live", url: "https://your-vercel-url.vercel.app" },
-      { type: "api", url: "https://your-railway-url.up.railway.app/api/v1" },
-      { type: "github", url: "https://github.com/yourusername/bali-escape-frontend" },
-      { type: "github-api", url: "https://github.com/yourusername/bali-escape-api" }
-    ]
+    role: "Event Committee Chair",
+    highlights: [
+      "Led the planning and coordination of a two-day cultural festival celebrating Poleng as an important cultural identity of Ubud Kaja.",
+      "Developed the event concept, program schedule, budget planning, and task distribution across approximately 15 committee members.",
+      "Coordinated multiple divisions, including event operations, arts, logistics, catering, publication and documentation, and sponsorship.",
+      "Identified and coordinated talkshow speakers, including academics, traditional textile artisans, and keris experts.",
+      "Communicated with prospective sponsors, community leaders, speakers, and local customary organization representatives.",
+      "Oversaw the preparation and execution of the cultural talkshow, fashion show competition, and anniversary ceremonial event.",
+      "Successfully coordinated and delivered the two-day festival despite members having different work and school schedules.",
+    ],
+    tools: [
+      "Event Planning",
+      "Project Coordination",
+      "Leadership",
+      "Communication",
+    ],
+    links: [],
   },
   {
     title: "Senyum-Bali",
@@ -121,7 +136,10 @@ const mainProjects = [
     ],
     tools: ["React", "Tailwind CSS", "Figma"],
     links: [
-      { type: "live", url: "https://senyum-bali.netlify.app"}
+      { 
+        type: "live", 
+        url: "https://senyum-bali.netlify.app"
+      }
     ]
   },
   {
@@ -139,7 +157,10 @@ const mainProjects = [
     ],
     tools: ["Python", "TensorFlow", "TensorFlow.js", "Express.js"],
     links: [
-      { type: "github", url: "#"}
+      { 
+        type: "publication", 
+        url: "https://doi.org/10.1109/ICUFN65838.2025.11169987",
+      }
     ]
   },
   {
@@ -172,9 +193,9 @@ const mainProjects = [
       "Integrated GIS mapping for 20+ cultural tourism locations to support local promotion",
       "Developed under the MBKM (Merdeka Belajar Kampus Merdeka) funded community service program",
     ],
-    tools: ["Laravel", "MySQL", "GIS"],
+    tools: ["Laravel", "MySQL", "Database Normalization"],
     links: [
-      { type: "github", url: "/files/982. STMIK Primakara __ Anak Agung Gede Ari Saputra.pdf"}
+      { type: "certificate", url: "/files/982. STMIK Primakara __ Anak Agung Gede Ari Saputra.pdf"}
     ]
   },
 ];
@@ -336,6 +357,14 @@ const ProjectsExperience = () => {
           </div>
 
           {/* ── Academic Consultations ── */}
+          <div className="mb-5 mt-16">
+            <h3 className="text-lg sm:text-xl font-semibold text-center">
+              Academic & Research Projects
+            </h3>
+            <p className="text-xs text-muted-foreground text-center mt-1">
+              Selected academic projects and decision-support solutions
+            </p>
+          </div>
           <div className="grid sm:grid-cols-3 gap-4 mb-8">
             {academicProjects.map((project, index) => (
               <motion.div

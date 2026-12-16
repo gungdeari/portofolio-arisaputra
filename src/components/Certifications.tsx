@@ -31,6 +31,18 @@ const Certifications = () => {
       category: "Machine Learning",
       link: "/files/ML-course.pdf",
     },
+    {
+      title: "3rd Place UI/UX Competition",
+      issuer: "Himpunan Mahasiswa Teknik Informatika Universitas Udayana",
+      category: "UI/UX",
+      link: "/files/Anak Agung Gede Ari Saputra.pdf",
+    },
+    {
+      title: "Belajar Analisis Data dengan Python",
+      issuer: "Dicoding",
+      category: "Data Analisis",
+      link: "/files/sertifikat_course_555_2529245_040324200330.pdf",
+    },
   ];
 
   return (
